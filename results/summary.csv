@@ -1,0 +1,6 @@
+strategy,train_sharpe,test_annual_return,test_volatility,test_sharpe,test_max_drawdown
+Equal weight,1.12,19.4%,14.7%,1.32,-13.9%
+Min variance (closed form),0.75,27.3%,14.6%,1.87,-7.9%
+Max Sharpe (SLSQP),1.42,21.7%,18.8%,1.15,-19.4%
+Genetic algorithm,1.42,21.2%,18.9%,1.12,-19.5%
+"GA, max 4 stocks",1.42,24.4%,18.8%,1.3,-19.5%
