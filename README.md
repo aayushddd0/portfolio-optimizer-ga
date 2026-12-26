@@ -29,19 +29,13 @@ Genetic algorithm,1.42,21.2%,18.9%,1.12,-19.5%
 ![Out of sample](results/out_of_sample.png)
 
 ## What I learned
-## What I learned
-The outcomes were mixed in both the training and testing phases. The max-Sharpe portfolios (SLSQP and GA) were considered.
-They did worse on unseen data than by splitting money, but did better on training data (Sharpe 1.42).
-They also held the same number of stocks, but were deeper (1.12-1.15 vs. 1.32) because they were focused in a few stocks.
-Meanwhile, the worst training Sharpe (0.75) had the best
-The Sharpe of the test results is 1.87 and max drawdown was only -7.9%.
+The max-Sharpe portfolios (SLSQP and the GA) looked best on training data (Sharpe 1.42) but did worse than simply splitting money equally on unseen data (test Sharpe 1.12-1.15 vs. 1.32), and they had much deeper drawdowns because they concentrated in a few stocks.
+Minimum variance had the worst training Sharpe (0.75) but the best test result: Sharpe 1.87 with a max drawdown of only -7.9%.
 
-The explanation: max-Sharpe relies on predictions of future returns, which are highly volatile, and thus overfits to what did you do well in the past. The covariance matrix is used by only the min variance. A far more resilient over time is the correlation of movements of stocks (how stocks move together). Also, the GA and SLSQP found that in the same training Sharpe, and different performance of these portfolios in the test Sharpe.In the same training Sharpe and different performance of these portfolios in test Sharpe.
-test data. That implies that a lot of portfolios perform nearly as well on the historical information and the “optimal” strategy is very hard to identify.
-one is partly luck.
+Why: max Sharpe depends on estimates of future returns, which are noisy, so it overfits what did well in the past. Minimum variance uses only the covariance matrix (how stocks move together), which is far more stable over time.
+The GA and SLSQP reached the same training Sharpe with different weights, so many portfolios fit history almost equally well, and which "optimal" one wins out of sample is partly luck.
 
-Next steps: Test on a variety of time periods (walk-forward), incorporate transaction costs, and review the
-For short positions, they can be used: closed-form min variance weights.
+Next steps: walk-forward testing across several time periods, transaction costs, and allowing short positions (closed-form min-variance weights support them).
 
 ## Run it
 pip install -r requirements.txt
